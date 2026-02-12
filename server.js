@@ -21,5 +21,6 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, swaggerOption
 
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
-    console.log(`open url : ${url}:${port}${root}`);
+    console.log(`url : ${url}:${port}${root}`);
+    console.log(`swagger url : ${url}:${port}/api-docs`);
 });
