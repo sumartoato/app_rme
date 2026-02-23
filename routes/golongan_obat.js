@@ -9,7 +9,7 @@ const router = express.Router();
  * @swagger
  * tags:
  *   - name: Golongan Obat
- *     description: Jenis Rawat API
+ *     description: Golongan Obat API
  */
 
 /**

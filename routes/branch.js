@@ -1,4 +1,4 @@
-//routes/agama.js
+//routes/branch.js
 import express from 'express';
 import * as branchCrtl from '../controller/branch.js';
 //import { validateTokenFromCookie } from "../helpers/user-login.js";

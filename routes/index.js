@@ -9,6 +9,9 @@ import goldarahRoute from './goldarah.js';
 import jenis_rawatRoute from './jenis_rawat.js';
 import jenis_obatRoute from './jenis_obat.js';
 import golongan_obatRoute from './golongan_obat.js';
+import jenis_tindakanRoute from './jenis_tindakan.js';
+import satuanRoute from './satuan.js';
+import status_kawinRoute from './status_kawin.js';
 
 const router = express.Router();
 
@@ -16,7 +19,6 @@ router.get("/", (req, res) => {
     return res.json({ msg: 'Home', data: 'cbs-api-data' });
 });
 
-// router.use('/test', testRoute);
 router.use('/gender', genderRoute);
 router.use('/agama', agamaRoute);
 router.use('/branch', branchRoute);
@@ -24,7 +26,8 @@ router.use('/goldarah', goldarahRoute);
 router.use('/jenis_rawat', jenis_rawatRoute);
 router.use('/jenis_obat', jenis_obatRoute);
 router.use('/golongan_obat', golongan_obatRoute);
-
-
+router.use('/jenis_tindakan', jenis_tindakanRoute);
+router.use('/satuan', satuanRoute);
+router.use('/status_kawin', status_kawinRoute);
 
 export default router;

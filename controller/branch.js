@@ -1,4 +1,4 @@
-//controller/gender.js
+//controller/branch.js
 import * as branchRepo from '../repositories/branch.js';
 
 export async function getall(req, res) {
