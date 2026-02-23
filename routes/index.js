@@ -12,6 +12,8 @@ import golongan_obatRoute from './golongan_obat.js';
 import jenis_tindakanRoute from './jenis_tindakan.js';
 import satuanRoute from './satuan.js';
 import status_kawinRoute from './status_kawin.js';
+import distributor_obatRoute from './distributor_obat.js';
+import icdRoute from './icd.js';
 
 const router = express.Router();
 
@@ -29,5 +31,7 @@ router.use('/golongan_obat', golongan_obatRoute);
 router.use('/jenis_tindakan', jenis_tindakanRoute);
 router.use('/satuan', satuanRoute);
 router.use('/status_kawin', status_kawinRoute);
+router.use('/distributor_obat', distributor_obatRoute);
+router.use('/icd', icdRoute);
 
 export default router;
