@@ -5,6 +5,7 @@ import express from 'express';
 import genderRoute from './gender.js';
 import agamaRoute from './agama.js';
 import branchRoute from './branch.js';
+import goldarahRoute from './goldarah.js';
 const router = express.Router();
 
 router.get("/", (req, res) => {
@@ -15,6 +16,7 @@ router.get("/", (req, res) => {
 router.use('/gender', genderRoute);
 router.use('/agama', agamaRoute);
 router.use('/branch', branchRoute);
+router.use('/goldarah', goldarahRoute);
 
 
 export default router;
