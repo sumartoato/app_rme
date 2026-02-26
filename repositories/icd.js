@@ -4,22 +4,36 @@ import { DB_error_log, Text_error_log, Text_error_log_json } from '../helpers/db
 import { extractErrorLocation } from '../helpers/common.js';
 import bcrypt from 'bcrypt';
 
-export async function getll(page = 1, limit = 50) {
+export async function getll(page = 1, limit = 50, search = "") {
     try {
         const pool = await getPool();
-
         const offset = (page - 1) * limit;
 
-        // ambil total data
+        let whereClause = "";
+        let params = [];
+
+        if (search) {
+            whereClause = `
+                WHERE code LIKE ? 
+                OR description LIKE ?
+            `;
+            params.push(`%${search}%`, `%${search}%`);
+        }
+
+        // total data
         const [countRows] = await pool.query(
-            `SELECT COUNT(*) as total FROM reficd`
+            `SELECT COUNT(*) as total FROM reficd ${whereClause}`,
+            params
         );
         const total = countRows[0].total;
 
-        // ambil data sesuai page
+        // data dengan pagination
         const [rows] = await pool.query(
-            `SELECT * FROM reficd LIMIT ? OFFSET ?`,
-            [limit, offset]
+            `SELECT * FROM reficd
+             ${whereClause}
+             ORDER BY code ASC
+             LIMIT ? OFFSET ?`,
+            [...params, limit, offset]
         );
 
         return {
@@ -33,42 +47,7 @@ export async function getll(page = 1, limit = 50) {
         };
 
     } catch (err) {
-        const functionName =
-            new Error().stack.split("\n")[1]?.trim().split(" ")[1] ||
-            "UnknownFunction";
-
-        const { filePath, line, column } = extractErrorLocation(err);
-
-        await DB_error_log("", functionName, {
-            message: err.message,
-            stack: err.stack,
-            filePath,
-            line,
-            column
-        });
-
-        await Text_error_log("", functionName, {
-            message: err.message,
-            stack: err.stack,
-            filePath,
-            line,
-            column
-        });
-
-        await Text_error_log_json("", functionName, {
-            message: err.message,
-            stack: err.stack,
-            filePath,
-            line,
-            column
-        });
-
-        const customError = new Error(err.message);
-        customError.statusCode = 500;
-        customError.clientMessage =
-            `Error di function ${functionName}, silakan hubungi admin.`;
-
-        throw customError;
+        throw err;
     }
 }
 

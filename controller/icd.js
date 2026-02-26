@@ -5,8 +5,9 @@ export async function getall(req, res) {
     try {
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 50;
+        const search = req.query.search || "";
 
-        const result = await icd_obatRepo.getll(page, limit);
+        const result = await icd_obatRepo.getll(page, limit, search);
 
         return res.status(200).json({
             message: "success",
@@ -14,8 +15,6 @@ export async function getall(req, res) {
         });
 
     } catch (err) {
-        console.error("Controller getall error:", err);
-
         return res.status(err.statusCode || 500).json({
             message: err.clientMessage || "internal server error"
         });

@@ -16,7 +16,7 @@ const router = express.Router();
  * @swagger
  * /goldarah/getall:
  *   get:
- *     summary: Get Branch
+ *     summary: Get Golongan Darah
  *     security: [{ cookieAuth: [] }]
  *     tags: [Golongan Darah]
  *     responses:
