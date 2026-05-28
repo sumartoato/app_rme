@@ -15,6 +15,11 @@ import status_kawinRoute from './status_kawin.js';
 import distributor_obatRoute from './distributor_obat.js';
 import icdRoute from './icd.js';
 import jenis_bayarRoute from './jenis_bayar.js';
+import refobatRoute from './refobat.js';
+import reftindakanRoute from './reftindakan.js';
+import refpenunjangRoute from './refpenunjang.js';
+import refpasienRoute from './refpasien.js';
+import refdokterRoute from './refdokter.js';
 
 const router = express.Router();
 
@@ -35,5 +40,10 @@ router.use('/status_kawin', status_kawinRoute);
 router.use('/distributor_obat', distributor_obatRoute);
 router.use('/icd', icdRoute);
 router.use('/jenis_bayar', jenis_bayarRoute);
+router.use('/refobat', refobatRoute);
+router.use('/reftindakan', reftindakanRoute);
+router.use('/refpenunjang', refpenunjangRoute);
+router.use('/refpasien', refpasienRoute);
+router.use('/refdokter', refdokterRoute);
 
 export default router;
