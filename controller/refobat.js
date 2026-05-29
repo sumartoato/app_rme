@@ -15,8 +15,10 @@ export async function getall(req, res) {
         });
 
     } catch (err) {
+        console.error("Controller getall refobat error:", err.message, err.stack?.substring(0,500));
         return res.status(err.statusCode || 500).json({
-            message: err.clientMessage || "internal server error"
+            message: err.clientMessage || "internal server error",
+            detail: err.message
         });
     }
 }
@@ -35,10 +37,11 @@ export async function create(req, res) {
         });
 
     } catch (err) {
-        console.error("Controller create refobat error:", err);
+        console.error("Controller create refobat error:", err.message, err.stack?.substring(0,500));
 
         return res.status(err.statusCode || 500).json({
-            message: err.clientMessage || "internal server error"
+            message: err.clientMessage || "internal server error",
+            detail: err.message
         });
     }
 }
@@ -64,10 +67,11 @@ export async function update(req, res) {
         });
 
     } catch (err) {
-        console.error("Controller update refobat error:", err);
+        console.error("Controller update refobat error:", err.message, err.stack?.substring(0,500));
 
         return res.status(err.statusCode || 500).json({
-            message: err.clientMessage || "internal server error"
+            message: err.clientMessage || "internal server error",
+            detail: err.message
         });
     }
 }
@@ -92,10 +96,11 @@ export async function remove(req, res) {
         });
 
     } catch (err) {
-        console.error("Controller delete refobat error:", err);
+        console.error("Controller delete refobat error:", err.message, err.stack?.substring(0,500));
 
         return res.status(err.statusCode || 500).json({
-            message: err.clientMessage || "internal server error"
+            message: err.clientMessage || "internal server error",
+            detail: err.message
         });
     }
 }

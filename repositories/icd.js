@@ -2,7 +2,6 @@
 import { getPool } from '../db.js';
 import { DB_error_log, Text_error_log, Text_error_log_json } from '../helpers/db_error_log.js';
 import { extractErrorLocation } from '../helpers/common.js';
-import bcrypt from 'bcrypt';
 
 export async function getll(page = 1, limit = 50, search = "") {
     try {
@@ -14,8 +13,8 @@ export async function getll(page = 1, limit = 50, search = "") {
 
         if (search) {
             whereClause = `
-                WHERE code LIKE ? 
-                OR description LIKE ?
+                WHERE kode_icd LIKE ?
+                OR nama LIKE ?
             `;
             params.push(`%${search}%`, `%${search}%`);
         }
@@ -31,7 +30,7 @@ export async function getll(page = 1, limit = 50, search = "") {
         const [rows] = await pool.query(
             `SELECT * FROM reficd
              ${whereClause}
-             ORDER BY code ASC
+             ORDER BY kode_icd ASC
              LIMIT ? OFFSET ?`,
             [...params, limit, offset]
         );
@@ -51,16 +50,181 @@ export async function getll(page = 1, limit = 50, search = "") {
     }
 }
 
-/*
-(async () => {
+export async function insert(data) {
     try {
-        var data=await getll();
-        console.log('data',data);
+        const pool = await getPool();
+        const sql = `
+            INSERT INTO reficd (
+                kode_icd, nama, id_jenis_icd,
+                create_user, create_date,
+                update_user, update_date
+            ) VALUES (
+                ?, ?, ?,
+                ?, NOW(),
+                ?, NOW()
+            )
+        `;
+
+        const params = [
+            data.kode_icd, data.nama, data.id_jenis_icd,
+            data.create_user || null,
+            data.update_user || null
+        ];
+
+        const [result] = await pool.query(sql, params);
+        return result;
+
     } catch (err) {
-        console.error("❌ ERROR DITANGKAP DI CALLER");
-        console.error("message:", err.message);
-        console.error("clientMessage:", err.clientMessage);
-        console.error("statusCode:", err.statusCode);
+        const functionName = new Error().stack.split("\n")[1]?.trim().split(" ")[1] || "UnknownFunction";
+        const { filePath, line, column } = extractErrorLocation(err);
+
+        console.error(`🔥 Error di ${functionName}`);
+        console.error(`📂 File   : ${filePath}`);
+        console.error(`📍 Line   : ${line}, Column: ${column}`);
+        console.error(`💥 Message: ${err.message}`);
+
+        await DB_error_log("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        await Text_error_log("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        await Text_error_log_json("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        const customError = new Error(err.message);
+        customError.statusCode = 500;
+        customError.clientMessage =
+            `Error di function ${functionName}, silakan hubungi admin.`;
+
+        throw customError;
     }
-})();
-*/
+}
+
+export async function update(id, data) {
+    try {
+        const pool = await getPool();
+        const sql = `
+            UPDATE reficd SET
+                kode_icd = ?,
+                nama = ?,
+                id_jenis_icd = ?,
+                update_user = ?,
+                update_date = NOW()
+            WHERE id = ?
+        `;
+
+        const params = [
+            data.kode_icd, data.nama, data.id_jenis_icd,
+            data.update_user || null,
+            id
+        ];
+
+        const [result] = await pool.query(sql, params);
+        return result;
+
+    } catch (err) {
+        const functionName = new Error().stack.split("\n")[1]?.trim().split(" ")[1] || "UnknownFunction";
+        const { filePath, line, column } = extractErrorLocation(err);
+
+        console.error(`🔥 Error di ${functionName}`);
+        console.error(`📂 File   : ${filePath}`);
+        console.error(`📍 Line   : ${line}, Column: ${column}`);
+        console.error(`💥 Message: ${err.message}`);
+
+        await DB_error_log("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        await Text_error_log("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        await Text_error_log_json("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        const customError = new Error(err.message);
+        customError.statusCode = 500;
+        customError.clientMessage =
+            `Error di function ${functionName}, silakan hubungi admin.`;
+
+        throw customError;
+    }
+}
+
+export async function remove(id) {
+    try {
+        const pool = await getPool();
+        const sql = `DELETE FROM reficd WHERE id = ?`;
+        const [result] = await pool.query(sql, [id]);
+        return result;
+
+    } catch (err) {
+        const functionName = new Error().stack.split("\n")[1]?.trim().split(" ")[1] || "UnknownFunction";
+        const { filePath, line, column } = extractErrorLocation(err);
+
+        console.error(`🔥 Error di ${functionName}`);
+        console.error(`📂 File   : ${filePath}`);
+        console.error(`📍 Line   : ${line}, Column: ${column}`);
+        console.error(`💥 Message: ${err.message}`);
+
+        await DB_error_log("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        await Text_error_log("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        await Text_error_log_json("", functionName, {
+            message: err.message,
+            stack: err.stack,
+            filePath,
+            line,
+            column
+        });
+
+        const customError = new Error(err.message);
+        customError.statusCode = 500;
+        customError.clientMessage =
+            `Error di function ${functionName}, silakan hubungi admin.`;
+
+        throw customError;
+    }
+}

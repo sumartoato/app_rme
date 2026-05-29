@@ -1,0 +1,23 @@
+https://api.cbs.local,http://localhost:7001,http://localhost:8080,http://localhost:3000,http://m-ohc.id:8012,http://localhost:8011,http://localhost:8010,http://localhost:8012,http://api.cbs.local
+Server running on port 8012
+url : http://localhost:8012/api/rme
+swagger url : http://localhost:8012/api-docs
+ISDEV 1
+req.cookies [Object: null prototype] {}
+token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJjb21wYW55SWQiOjEsInBlcm1pc3Npb25zIjpbXSwiaWF0IjoxNzgwMDA4NDY2LCJleHAiOjE3ODAwOTQ4NjZ9.9I6lReEJHzG9FskWe552ESqrYMydRalokocQl4mRbBA
+dev token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInVzZXJuYW1lIjoiYWRtaW4iLCJjb21wYW55SWQiOjIsImlhdCI6MTc3OTk1NTI3MiwiZXhwIjoxNzgwMDQxNjcyfQ.fQ9tjyiLlUqS7Ruzw5zRFkQJjPrFzeSAjL7Wnnthq2Y
+Controller getall refobat error: Table 'rme_db_auth.refobat' doesn't exist Error: Table 'rme_db_auth.refobat' doesn't exist
+    at PromisePool.query (c:\Dev\rme_v1\app_rme\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at Module.getll (file:///c:/Dev/rme_v1/app_rme/repositories/refobat.js:23:40)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async getall (file:///c:/Dev/rme_v1/app_rme/controller/refobat.js:10:24)
+ISDEV 1
+req.cookies [Object: null prototype] {}
+token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJjb21wYW55SWQiOjEsInBlcm1pc3Npb25zIjpbXSwiaWF0IjoxNzgwMDA4NDY2LCJleHAiOjE3ODAwOTQ4NjZ9.9I6lReEJHzG9FskWe552ESqrYMydRalokocQl4mRbBA
+dev token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInVzZXJuYW1lIjoiYWRtaW4iLCJjb21wYW55SWQiOjIsImlhdCI6MTc3OTk1NTI3MiwiZXhwIjoxNzgwMDQxNjcyfQ.fQ9tjyiLlUqS7Ruzw5zRFkQJjPrFzeSAjL7Wnnthq2Y
+🔥 Repository getll refjamkes error: Table 'rme_db_auth.refjaminankesehatan' doesn't exist
+Controller getall refjamkes error: Table 'rme_db_auth.refjaminankesehatan' doesn't exist Error: Table 'rme_db_auth.refjaminankesehatan' doesn't exist
+    at PromisePool.query (c:\Dev\rme_v1\app_rme\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at Module.getll (file:///c:/Dev/rme_v1/app_rme/repositories/refjamkes.js:22:40)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async getall (file:///c:/Dev/rme_v1/app_rme/controller/refjamkes.js:10:24)

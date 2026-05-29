@@ -20,6 +20,10 @@ import reftindakanRoute from './reftindakan.js';
 import refpenunjangRoute from './refpenunjang.js';
 import refpasienRoute from './refpasien.js';
 import refdokterRoute from './refdokter.js';
+import refjamkesRoute from './refjamkes.js';
+import refdistributorobatRoute from './refdistributorobat.js';
+import refprincipalobatRoute from './refprincipalobat.js';
+import refperujukotcRoute from './refperujukotc.js';
 
 const router = express.Router();
 
@@ -45,5 +49,9 @@ router.use('/reftindakan', reftindakanRoute);
 router.use('/refpenunjang', refpenunjangRoute);
 router.use('/refpasien', refpasienRoute);
 router.use('/refdokter', refdokterRoute);
+router.use('/refjamkes', refjamkesRoute);
+router.use('/refdistributorobat', refdistributorobatRoute);
+router.use('/refprincipalobat', refprincipalobatRoute);
+router.use('/refperujukotc', refperujukotcRoute);
 
 export default router;
