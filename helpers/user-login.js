@@ -54,7 +54,7 @@ export function validateToken(req, res, next) {
     const ISDEV = process.env.ISDEV || "1";
     const DEVTOKEN = process.env.DEVTOKEN || "";
 
-    console.log('ISDEV',ISDEV);
+    //console.log('ISDEV',ISDEV);
     
     const cookieName = process.env.COOKIE_NAME || "saasrme";
     // ini versi bisa paka token Bearer atau ambil dari Cookies
@@ -64,14 +64,14 @@ export function validateToken(req, res, next) {
     : null);
     //const token =req.cookies?.cookieName ||(bearer?.startsWith("Bearer ") ? bearer.split(" ")[1] : null);
     //const token = (bearer?.startsWith("Bearer ") ? bearer.split(" ")[1] : null);
-    console.log('req.cookies',req.cookies);
+    //console.log('req.cookies',req.cookies);
     //const token1 =req.cookies?.saasrme
-    console.log('token',token);
+    //console.log('token',token);
 
-    if (ISDEV==1){
-      token=DEVTOKEN
-      console.log('dev token',token);
-    }
+    // if (ISDEV==1){
+    //   token=DEVTOKEN
+    //   console.log('dev token',token);
+    // }
     
     //console.log('cbsitdiautho',token1);
     if (!token) {

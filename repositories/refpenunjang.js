@@ -20,14 +20,14 @@ export async function getll(page = 1, limit = 50, search = "") {
 
         // total data
         const [countRows] = await pool.query(
-            `SELECT COUNT(*) as total FROM refpenunjang ${whereClause}`,
+            `SELECT COUNT(*) as total FROM VRefPenunjang ${whereClause}`,
             params
         );
         const total = countRows[0].total;
 
         // data dengan pagination
         const [rows] = await pool.query(
-            `SELECT * FROM refpenunjang
+            `SELECT * FROM VRefPenunjang
              ${whereClause}
              ORDER BY nama ASC
              LIMIT ? OFFSET ?`,
@@ -50,6 +50,7 @@ export async function getll(page = 1, limit = 50, search = "") {
 }
 
 export async function insert(data) {
+    console.log('penunjang',data);
     try {
         const pool = await getPool();
         const sql = `
@@ -122,6 +123,8 @@ export async function insert(data) {
 }
 
 export async function update(id, data) {
+    console.log('id penunjang',id);
+    console.log('update penunjang',data);
     try {
         const pool = await getPool();
         const sql = `

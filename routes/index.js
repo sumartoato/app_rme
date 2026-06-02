@@ -24,6 +24,7 @@ import refjamkesRoute from './refjamkes.js';
 import refdistributorobatRoute from './refdistributorobat.js';
 import refprincipalobatRoute from './refprincipalobat.js';
 import refperujukotcRoute from './refperujukotc.js';
+import jenispenunjangRoute from './jenispenunjang.js';
 
 const router = express.Router();
 
@@ -53,5 +54,6 @@ router.use('/refjamkes', refjamkesRoute);
 router.use('/refdistributorobat', refdistributorobatRoute);
 router.use('/refprincipalobat', refprincipalobatRoute);
 router.use('/refperujukotc', refperujukotcRoute);
+router.use('/jenispenunjang', jenispenunjangRoute);
 
 export default router;
