@@ -21,14 +21,14 @@ export async function getll(page = 1, limit = 50, search = "") {
 
         // total data
         const [countRows] = await pool.query(
-            `SELECT COUNT(*) as total FROM refobat ${whereClause}`,
+            `SELECT COUNT(*) as total FROM vrefobat ${whereClause}`,
             params
         );
         const total = countRows[0].total;
 
         // data dengan pagination
         const [rows] = await pool.query(
-            `SELECT * FROM refobat
+            `SELECT * FROM vrefobat
              ${whereClause}
              ORDER BY nama ASC
              LIMIT ? OFFSET ?`,

@@ -142,11 +142,11 @@ export async function update(id, data) {
         const params = [
             data.nama, data.id_jenis, data.hjual,
             data.update_user || null,
-            data.IsActive || 1,
+            data.IsActive,
             data.hjual_jamkes,
             id
         ];
-
+        console.log('params',params)
         const [result] = await pool.query(sql, params);
         return result;
 

@@ -49,6 +49,22 @@ export async function getll(page = 1, limit = 50, search = "") {
     }
 }
 
+export async function getlls() {
+    try {
+        const pool = await getPool();
+        const sql = `
+            SELECT * FROM refprincipalobat
+            ORDER BY Principal ASC
+        `;
+
+        const [rows] = await pool.query(sql);
+        return rows;
+
+    } catch (err) {
+        throw err;
+    }
+}
+
 export async function insert(data) {
     try {
         const pool = await getPool();

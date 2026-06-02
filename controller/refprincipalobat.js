@@ -21,6 +21,22 @@ export async function getall(req, res) {
     }
 }
 
+export async function getalls(req, res) {
+    try {
+        const result = await refprincipalobatRepo.getlls();
+
+        return res.status(200).json({
+            message: "success",
+            data: result
+        });
+
+    } catch (err) {
+        return res.status(err.statusCode || 500).json({
+            message: err.clientMessage || "internal server error"
+        });
+    }
+}
+
 export async function create(req, res) {
     try {
         const data = req.body;

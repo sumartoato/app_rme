@@ -51,6 +51,22 @@ router.get('/getall', validateToken, refprincipalobatCrtl.getall);
 
 /**
  * @swagger
+ * /refprincipalobat/getalls:
+ *   get:
+ *     summary: Get All Ref Principal Obat (No Pagination)
+ *     security:
+ *       - cookieAuth: []
+ *     tags: [Refprincipalobat]
+ *     responses:
+ *       200:
+ *         description: Success
+ *       401:
+ *         description: Unauthorized
+ */
+router.get('/getalls', validateToken, refprincipalobatCrtl.getalls);
+
+/**
+ * @swagger
  * /refprincipalobat/insert:
  *   post:
  *     summary: Create new Ref Principal Obat
