@@ -27,6 +27,8 @@ import refdistributorobatRoute from './refdistributorobat.js';
 import refprincipalobatRoute from './refprincipalobat.js';
 import refperujukotcRoute from './refperujukotc.js';
 import jenispenunjangRoute from './jenispenunjang.js';
+import kodemovingobatRoute from './kodemovingobat.js';
+import kodemovingpoRoute from './kodemovingpo.js';
 
 const router = express.Router();
 
@@ -59,5 +61,7 @@ router.use('/refdistributorobat', refdistributorobatRoute);
 router.use('/refprincipalobat', refprincipalobatRoute);
 router.use('/refperujukotc', refperujukotcRoute);
 router.use('/jenispenunjang', jenispenunjangRoute);
+router.use('/kodemovingobat', kodemovingobatRoute);
+router.use('/kodemovingpo', kodemovingpoRoute);
 
 export default router;
