@@ -45,6 +45,7 @@ export async function getll(page = 1, limit = 50, search = "") {
         };
 
     } catch (err) {
+        console.error("penunjang getll error:", err);
         throw err;
     }
 }
