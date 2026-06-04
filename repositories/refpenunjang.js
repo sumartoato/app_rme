@@ -20,14 +20,14 @@ export async function getll(page = 1, limit = 50, search = "") {
 
         // total data
         const [countRows] = await pool.query(
-            `SELECT COUNT(*) as total FROM VRefPenunjang ${whereClause}`,
+            `SELECT COUNT(*) as total FROM vrefpenunjang ${whereClause}`,
             params
         );
         const total = countRows[0].total;
 
         // data dengan pagination
         const [rows] = await pool.query(
-            `SELECT * FROM VRefPenunjang
+            `SELECT * FROM vrefpenunjang
              ${whereClause}
              ORDER BY nama ASC
              LIMIT ? OFFSET ?`,
