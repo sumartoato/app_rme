@@ -45,13 +45,13 @@ export async function getll(page = 1, limit = 50, search = "") {
         };
 
     } catch (err) {
-        console.error("penunjang getll error:", err);
+        //console.error("penunjang getll error:", err);
         throw err;
     }
 }
 
 export async function insert(data) {
-    console.log('penunjang',data);
+    //console.log('penunjang',data);
     try {
         const pool = await getPool();
         const sql = `
@@ -124,8 +124,8 @@ export async function insert(data) {
 }
 
 export async function update(id, data) {
-    console.log('id penunjang',id);
-    console.log('update penunjang',data);
+    //console.log('id penunjang',id);
+    //console.log('update penunjang',data);
     try {
         const pool = await getPool();
         const sql = `
